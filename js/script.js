@@ -302,47 +302,235 @@ document.querySelectorAll("form.contato-form").forEach(form => {
   });
 });
 
-/* ---------------- OLIMPÍADAS: títulos que a Monetária defende ----------------
-   Monta os cards a partir das conquistas cadastradas nas modalidades (acima)
-   que citam as Olimpíadas. Ouro primeiro, depois prata e bronze. */
-(function initTitulosOlimpiadas(){
-  const lista = document.getElementById("olTitulos");
-  if(!lista) return;
-  const peso = { "🥇": 1, "🥈": 2, "🥉": 3 };
-  const cards = [];
-  modalidades.forEach(m => {
-    const daOlimpiada = (m.conquistas || []).filter(c => /olimp/i.test(c[1]));
-    if(!daOlimpiada.length) return;
-    const melhor = Math.min.apply(null, daOlimpiada.map(c => peso[c[0]] || 9));
-    cards.push({ m, daOlimpiada, melhor });
-  });
-  cards.sort((a, b) => a.melhor - b.melhor);
+/* ---------------- CAMPEÃ GERAL: fogos de artifício e confete ----------------
+   Só roda onde existe <canvas id="fogos"> (olimpiadas.html).
+   - Ao entrar: chuva de confete + uma sequência de fogos com um final mais forte.
+   - Botão #maisFogos solta outra sequência; clicar no hero solta um fogo ali.
+   - Quem pediu "menos movimento" no sistema não recebe a sequência automática.
+   - O desenho para sozinho quando não sobra nenhuma faísca (não gasta bateria). */
+(function initFogos(){
+  const canvas = document.getElementById("fogos");
+  if(!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const reduzir = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const coresFogo = ["#f7c948", "#fff3b0", "#d62828", "#ff6b6b", "#7aa2f0", "#ffffff"];
+  const coresConfete = ["#f7c948", "#fff3b0", "#d62828", "#2952a3", "#ffffff"];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const sorteia = lista => lista[Math.floor(Math.random() * lista.length)];
 
-  cards.forEach(({ m, daOlimpiada }) => {
-    const card = document.createElement("div");
-    card.className = "ol-titulo";
-    const topo = document.createElement("div");
-    topo.className = "ol-titulo-topo";
-    const icone = document.createElement("span");
-    icone.className = "ol-titulo-icone";
-    icone.textContent = m.icon;
-    const nome = document.createElement("h4");
-    nome.textContent = m.nome;
-    topo.append(icone, nome);
+  let W = 0, H = 0;
+  let foguetes = [], faiscas = [], confetes = [];
+  let rodando = false, ultimo = 0, tempo = 0;
 
-    const ul = document.createElement("ul");
-    daOlimpiada.forEach(([medalha, texto]) => {
-      const li = document.createElement("li");
-      const md = document.createElement("span");
-      md.className = "medalha";
-      md.textContent = medalha;
-      // "Atual Campeão Feminino — Olimpíada UFU" -> "Atual Campeão Feminino"
-      li.append(md, document.createTextNode(texto.replace(/\s*—.*$/, "")));
-      ul.appendChild(li);
+  function ajusta(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  ajusta();
+  window.addEventListener("resize", ajusta);
+  const celular = () => W < 600;
+
+  function lancar(x, alvoY){
+    foguetes.push({
+      x: (typeof x === "number") ? x : rand(W * 0.15, W * 0.85),
+      y: H + 10,
+      vx: rand(-0.7, 0.7),
+      vy: -rand(H * 0.016, H * 0.021) - 6,
+      alvoY: (typeof alvoY === "number") ? alvoY : rand(H * 0.12, H * 0.45),
+      cor: sorteia(coresFogo)
     });
-    card.append(topo, ul);
-    lista.appendChild(card);
+    inicia();
+  }
+
+  function explode(fx, fy, cor){
+    const n = celular() ? 46 : 78;
+    for(let i = 0; i < n; i++){
+      const ang = (Math.PI * 2 * i) / n + rand(-0.06, 0.06);
+      const vel = rand(1.6, celular() ? 4.6 : 6.2);
+      faiscas.push({
+        x: fx, y: fy, px: fx, py: fy,
+        vx: Math.cos(ang) * vel,
+        vy: Math.sin(ang) * vel,
+        vida: 1,
+        decai: rand(0.011, 0.02),
+        cor: Math.random() < 0.75 ? cor : sorteia(coresFogo)
+      });
+    }
+  }
+
+  function chuvaDeConfete(qtd){
+    for(let i = 0; i < qtd; i++){
+      confetes.push({
+        x: rand(0, W), y: rand(-H * 0.4, -10),
+        vx: rand(-0.8, 0.8), vy: rand(1.6, 3.4),
+        rot: rand(0, Math.PI), vrot: rand(-0.12, 0.12),
+        w: rand(6, 10), h: rand(10, 16),
+        fase: rand(0, Math.PI * 2),
+        cor: sorteia(coresConfete)
+      });
+    }
+    inicia();
+  }
+
+  function sequencia(qtd){
+    for(let i = 0; i < qtd; i++){
+      setTimeout(() => lancar(), i * 380 + rand(0, 220));
+    }
+    // final: vários juntos
+    setTimeout(() => {
+      for(let k = 0; k < 4; k++) setTimeout(() => lancar(), k * 110);
+    }, qtd * 380 + 350);
+  }
+
+  function inicia(){
+    if(rodando) return;
+    rodando = true;
+    ultimo = performance.now();
+    requestAnimationFrame(quadro);
+  }
+
+  function quadro(agora){
+    const f = Math.min((agora - ultimo) / 16.67, 3); // normaliza para 60 quadros/s
+    ultimo = agora;
+    tempo += f;
+    ctx.clearRect(0, 0, W, H);
+
+    // confete (cor sólida)
+    ctx.globalCompositeOperation = "source-over";
+    for(let i = confetes.length - 1; i >= 0; i--){
+      const c = confetes[i];
+      c.x += (c.vx + Math.sin(tempo * 0.05 + c.fase) * 0.7) * f;
+      c.y += c.vy * f;
+      c.rot += c.vrot * f;
+      if(c.y > H + 20){ confetes.splice(i, 1); continue; }
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.fillStyle = c.cor;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h * Math.abs(Math.cos(c.rot))); // "gira" no ar
+      ctx.restore();
+    }
+
+    // fogos (cores somam e brilham)
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    for(let i = foguetes.length - 1; i >= 0; i--){
+      const r = foguetes[i];
+      const ox = r.x, oy = r.y;
+      r.x += r.vx * f;
+      r.y += r.vy * f;
+      r.vy += 0.12 * f;
+      ctx.strokeStyle = r.cor;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ox, oy + 8); ctx.lineTo(r.x, r.y); ctx.stroke();
+      if(r.y <= r.alvoY || r.vy >= -1){
+        explode(r.x, r.y, r.cor);
+        foguetes.splice(i, 1);
+      }
+    }
+    for(let i = faiscas.length - 1; i >= 0; i--){
+      const s = faiscas[i];
+      s.px = s.x; s.py = s.y;
+      s.vx *= Math.pow(0.985, f);
+      s.vy = s.vy * Math.pow(0.985, f) + 0.055 * f; // gravidade
+      s.x += s.vx * f;
+      s.y += s.vy * f;
+      s.vida -= s.decai * f;
+      if(s.vida <= 0){ faiscas.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(s.vida, 0);
+      ctx.strokeStyle = s.cor;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(s.x, s.y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    if(foguetes.length || faiscas.length || confetes.length){
+      requestAnimationFrame(quadro);
+    } else {
+      rodando = false;
+      ctx.clearRect(0, 0, W, H);
+    }
+  }
+
+  // ao entrar na página
+  if(!reduzir){
+    setTimeout(() => {
+      chuvaDeConfete(celular() ? 70 : 130);
+      sequencia(celular() ? 7 : 10);
+    }, 450);
+  }
+
+  // botão "Soltar mais fogos" (funciona sempre: a pessoa pediu)
+  const botao = document.getElementById("maisFogos");
+  if(botao){
+    botao.addEventListener("click", e => {
+      e.stopPropagation();
+      chuvaDeConfete(celular() ? 40 : 70);
+      sequencia(celular() ? 5 : 7);
+    });
+  }
+
+  // clicar no hero solta um fogo naquele ponto
+  const hero = document.querySelector(".camp-hero");
+  if(hero){
+    hero.addEventListener("click", e => {
+      if(e.target.closest("a, button")) return;
+      lancar(e.clientX, e.clientY);
+    });
+  }
+})();
+
+/* ---------------- CAMPEÃ GERAL: arte inclina acompanhando o mouse ---------------- */
+(function initInclinaArte(){
+  const wrap = document.querySelector(".camp-poster-wrap");
+  if(!wrap) return;
+  const arte = wrap.querySelector(".camp-poster");
+  const temMouse = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!arte || !temMouse || reduzir) return;
+  wrap.addEventListener("mousemove", e => {
+    const r = wrap.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    arte.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+    arte.style.setProperty("--rx", (-y * 14).toFixed(2) + "deg");
   });
+  wrap.addEventListener("mouseleave", () => {
+    arte.style.setProperty("--ry", "0deg");
+    arte.style.setProperty("--rx", "0deg");
+  });
+})();
+
+/* ---------------- Números que contam ao aparecer na tela ----------------
+   <strong data-conta="16">16</strong>: o HTML já traz o número final
+   (é o que fica se o JS não rodar); ao aparecer, ele conta de 0 até lá. */
+(function initContadores(){
+  const els = document.querySelectorAll("[data-conta]");
+  if(!els.length || !("IntersectionObserver" in window)) return;
+  const reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduzir) return;
+  const anima = el => {
+    const alvo = parseInt(el.getAttribute("data-conta"), 10);
+    if(isNaN(alvo)) return;
+    const inicio = performance.now(), duracao = 1500;
+    const passo = agora => {
+      const p = Math.min((agora - inicio) / duracao, 1);
+      const suave = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(alvo * suave));
+      if(p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(en => {
+      if(en.isIntersecting){ anima(en.target); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.6 });
+  els.forEach(el => obs.observe(el));
 })();
 
 /* ---------------- CONTAGEM REGRESSIVA (qualquer evento) ----------------

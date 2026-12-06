@@ -1377,58 +1377,7 @@ h1,h2,h3,h4{font-family: var(--font-display); letter-spacing: 0.5px; text-transf
   .ol-card-banner{width: min(210px, 62%); margin: 4px auto 0;}
 }
 
-/* Arte no topo da página */
-.ol-banner{
-  display:block;
-  width:100%;
-  max-width: 640px;
-  height:auto;
-  margin: 6px auto 0;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-}
-.ol-data-link{display:block; color:inherit; transition: transform 0.25s ease, border-color 0.25s ease;}
-.ol-data-link:hover{transform: translateY(-4px);}
-
-/* Títulos que a Monetária defende */
-.ol-titulos{
-  display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.ol-titulo{
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 20px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-.ol-titulo:hover{transform: translateY(-4px); border-color:#f7c948;}
-.ol-titulo-topo{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
-.ol-titulo-icone{font-size:1.8rem; line-height:1;}
-.ol-titulo h4{
-  font-family: var(--font-body);
-  font-weight:800;
-  text-transform:none;
-  letter-spacing:0;
-  font-size:1.1rem;
-  color: var(--text);
-}
-.ol-titulo ul{display:flex; flex-direction:column; gap:8px;}
-.ol-titulo li{
-  display:flex;
-  align-items:flex-start;
-  gap:8px;
-  font-size:0.9rem;
-  font-weight:600;
-  line-height:1.4;
-  color: var(--text-muted);
-}
-.ol-titulo .medalha{font-size:1.1rem; line-height:1.2; flex-shrink:0;}
-
-/* Bloco da torcida com o tamanduá */
+/* Bloco da torcida / agradecimento com o tamanduá */
 .ol-torcida{display:flex; align-items:center; gap:40px; max-width:900px; margin:0 auto;}
 .ol-torcida-tamandua{
   flex: 0 0 auto;
@@ -1445,4 +1394,406 @@ h1,h2,h3,h4{font-family: var(--font-display); letter-spacing: 0.5px; text-transf
   .ol-torcida-tamandua{width: min(180px, 55%);}
   .ol-torcida-botoes{justify-content:center;}
   .ol-torcida-botoes .btn{flex: 1 1 100%;}
+}
+
+/* =========================================================
+   CAMPEÃ GERAL — Olimpíadas UFU 2026 (olimpiadas.html)
+   Vermelho e dourado, puxados da arte oficial.
+   ========================================================= */
+:root{
+  --ouro: #f7c948;
+  --ouro-claro: #fff3b0;
+  --ouro-escuro: #b8860b;
+}
+
+/* Fogos e confete: canvas por cima da página, sem bloquear cliques */
+.fogos{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 95; /* abaixo do menu (100) */
+}
+
+/* Botão dourado */
+.btn-ouro{
+  background: linear-gradient(135deg, #ffe48a 0%, var(--ouro) 45%, #d39a1f 100%);
+  color: #3a2300;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(247,201,72,0.38);
+}
+.btn-ouro:hover{box-shadow: 0 14px 32px rgba(247,201,72,0.55);}
+
+/* ---- Card de campeã na aba Eventos (index) ---- */
+.evento-campea{
+  background:
+    radial-gradient(circle at 85% 18%, rgba(247,201,72,0.20), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(214,40,40,0.35), transparent 55%),
+    linear-gradient(135deg, #3a0507 0%, #160204 100%);
+  border-color: rgba(247,201,72,0.45);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.evento-campea .ol-card-banner{
+  border: 2px solid var(--ouro);
+  box-shadow: 0 0 34px rgba(247,201,72,0.35), 0 14px 34px rgba(0,0,0,0.45);
+}
+.evento-pill-ouro{
+  background: linear-gradient(135deg, #ffe48a, var(--ouro) 50%, #d39a1f);
+  color: #3a2300;
+}
+.txt-ouro{color: var(--ouro);}
+
+/* ---- Hero (sempre escuro, nos dois temas) ---- */
+.camp-hero{
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 130px 24px 90px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 72% 40%, rgba(255,60,40,0.55), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(122,19,21,0.9), transparent 60%),
+    linear-gradient(160deg, #3a0507 0%, #160204 100%);
+  cursor: crosshair; /* clicar solta um fogo */
+}
+.camp-hero a, .camp-hero button{cursor: pointer;}
+/* raios de luz dourados girando atrás de tudo */
+.camp-raios{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(247,201,72,0.11) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+  animation: camp-gira 70s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes camp-gira{ to{ rotate: 360deg; } }
+
+.camp-hero-grid{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+}
+.camp-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(247,201,72,0.14);
+  border: 1px solid rgba(247,201,72,0.5);
+  color: var(--ouro);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+/* "CAMPEÃ GERAL" em ouro com um brilho passando */
+.camp-titulo{
+  font-family: var(--font-hero);
+  font-size: clamp(3rem, 8.5vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  margin: 20px 0 22px;
+  color: var(--ouro); /* reserva para navegadores sem texto em degradê */
+  filter: drop-shadow(0 6px 0 #6b3d00) drop-shadow(0 18px 30px rgba(0,0,0,0.55));
+}
+.camp-titulo span{display: block;}
+@supports ((-webkit-background-clip: text) or (background-clip: text)){
+  .camp-titulo{
+    background: linear-gradient(100deg, var(--ouro-escuro) 0%, var(--ouro) 25%, var(--ouro-claro) 42%, #fff 47%, var(--ouro-claro) 52%, var(--ouro) 62%, var(--ouro-escuro) 85%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: camp-brilho 4.5s linear infinite;
+  }
+  .camp-titulo span{
+    background: inherit;
+    background-size: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: inherit;
+  }
+}
+@keyframes camp-brilho{
+  from{ background-position: 200% 0; }
+  to  { background-position: -60% 0; }
+}
+.camp-sub{
+  max-width: 540px;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.86);
+}
+.camp-sub strong{color: var(--ouro);}
+.camp-botoes{display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px;}
+.camp-hero .btn-outline{color: #fff; border-color: rgba(255,255,255,0.8);}
+.camp-hero .btn-outline:hover{background: #fff; color: #3a0507;}
+.camp-dica{margin-top: 14px; font-size: 0.8rem; color: rgba(255,255,255,0.5);}
+
+/* Arte em moldura dourada, com halo e inclinação ao passar o mouse */
+.camp-poster-wrap{
+  position: relative;
+  justify-self: center;
+  width: min(420px, 100%);
+  perspective: 1000px;
+  animation: camp-flutua 6s ease-in-out infinite;
+}
+.camp-poster-wrap::before{
+  content: "";
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,201,72,0.45), transparent 65%);
+  animation: camp-pulsa 3s ease-in-out infinite;
+  z-index: -1;
+}
+.camp-poster{
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 3px solid var(--ouro);
+  box-shadow:
+    0 0 0 6px rgba(247,201,72,0.18),
+    0 30px 70px rgba(0,0,0,0.6),
+    0 0 60px rgba(247,201,72,0.35);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease-out;
+}
+/* selo "1º TÍTULO" balançando */
+.camp-selo{
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: radial-gradient(circle at 35% 30%, var(--ouro-claro), var(--ouro) 45%, var(--ouro-escuro));
+  color: #4a2c00;
+  font-family: var(--font-hero);
+  font-size: 1.9rem;
+  line-height: 1;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.5), inset 0 -4px 0 rgba(0,0,0,0.15);
+  rotate: 12deg;
+  animation: camp-balanca 3s ease-in-out infinite;
+}
+.camp-selo small{
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+@keyframes camp-pulsa{
+  0%,100%{ opacity: 0.6; transform: scale(0.95); }
+  50%    { opacity: 1;   transform: scale(1.05); }
+}
+@keyframes camp-balanca{
+  0%,100%{ rotate: 12deg; }
+  50%    { rotate: -6deg; }
+}
+@keyframes camp-flutua{
+  0%,100%{ translate: 0 0; }
+  50%    { translate: 0 -10px; }
+}
+
+/* ---- Faixa dourada rolando ---- */
+.camp-faixa{
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  background: linear-gradient(90deg, var(--ouro-escuro), var(--ouro), var(--ouro-claro), var(--ouro), var(--ouro-escuro));
+  color: #3a0507;
+  border-block: 3px solid #3a0507;
+}
+.camp-faixa-trilho{
+  display: inline-flex;
+  animation: camp-rola 32s linear infinite;
+}
+.camp-faixa-trilho span{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  padding-right: 36px;
+}
+@keyframes camp-rola{ to{ transform: translateX(-50%); } }
+
+/* ---- Números da conquista ---- */
+.camp-numeros{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 940px;
+  margin: 0 auto;
+}
+.camp-numero{
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 18px 28px;
+}
+.camp-numero::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--ouro), var(--blue-light));
+}
+.camp-numero strong{
+  display: block;
+  font-family: var(--font-hero);
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  line-height: 1;
+  color: var(--ouro);
+  text-shadow: 0 4px 0 rgba(0,0,0,0.25);
+}
+[data-theme="light"] .camp-numero strong{color: var(--ouro-escuro); text-shadow: none;}
+.camp-numero span{
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* ---- Linha do tempo 2010 → 2026 ---- */
+.camp-linha{
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  max-width: 980px;
+  margin: 0 auto 64px;
+}
+.camp-linha::before{
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 16%;
+  right: 16%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue-light), var(--red), var(--ouro));
+}
+.camp-linha li{position: relative; text-align: center; padding-top: 60px;}
+.camp-linha li::before{
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 4px solid var(--blue-light);
+  box-shadow: 0 0 0 6px rgba(41,82,163,0.18);
+}
+.camp-linha li:nth-child(2)::before{border-color: var(--red); box-shadow: 0 0 0 6px rgba(214,40,40,0.18);}
+.camp-linha li.camp-linha-ouro::before{
+  background: var(--ouro);
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 8px rgba(247,201,72,0.25), 0 0 30px rgba(247,201,72,0.85);
+  animation: camp-pulsa 2.4s ease-in-out infinite;
+}
+.camp-ano{
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.camp-linha-ouro .camp-ano{font-size: 2rem; color: var(--ouro);}
+[data-theme="light"] .camp-linha-ouro .camp-ano{color: var(--ouro-escuro);}
+.camp-linha h4{
+  margin: 6px 0 8px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.08rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.camp-linha p{font-size: 0.93rem; line-height: 1.55; color: var(--text-muted);}
+
+/* ---- Citação ---- */
+.camp-citacao{
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 30px 32px;
+  border-radius: 22px;
+  text-align: center;
+  font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--text);
+  background: linear-gradient(150deg, rgba(214,40,40,0.12), rgba(30,58,138,0.12));
+  border: 1px solid var(--border);
+}
+.camp-citacao::before{
+  content: "\201C";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  translate: -50% 0;
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--ouro);
+}
+.camp-citacao cite{
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ---- Celular ---- */
+@media (max-width: 860px){
+  .camp-hero{padding: 110px 20px 70px; text-align: center;}
+  .camp-hero-grid{grid-template-columns: 1fr; gap: 44px;}
+  .camp-sub{margin: 0 auto;}
+  .camp-botoes{justify-content: center;}
+  .camp-poster-wrap{width: min(330px, 84%);}
+  .camp-selo{width: 78px; height: 78px; font-size: 1.5rem; top: -16px; right: -14px;}
+}
+@media (max-width: 720px){
+  .camp-faixa-trilho span{font-size: 1.1rem; padding-right: 26px;}
+  .camp-linha{grid-template-columns: 1fr; gap: 30px; padding-left: 8px;}
+  .camp-linha::before{top: 12px; bottom: 12px; left: 19px; right: auto; width: 3px; height: auto;
+    background: linear-gradient(180deg, var(--blue-light), var(--red), var(--ouro));}
+  .camp-linha li{text-align: left; padding: 0 0 0 52px;}
+  .camp-linha li::before{top: 4px; left: 11px; translate: none;}
+}
+
+/* Quem pediu menos movimento no sistema: tudo parado */
+@media (prefers-reduced-motion: reduce){
+  .camp-raios, .camp-titulo, .camp-titulo span, .camp-poster-wrap, .camp-poster-wrap::before,
+  .camp-selo, .camp-faixa-trilho, .camp-linha li.camp-linha-ouro::before{animation: none;}
 }

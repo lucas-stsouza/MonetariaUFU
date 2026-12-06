@@ -3,15 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Olimpíadas UFU 2026 | AAA Monetária UFU</title>
-<meta name="description" content="Olimpíadas UFU 2026: a abertura é dia 30 de outubro. Contagem regressiva, os títulos que a Monetária defende e como torcer junto.">
+<title>Campeã Geral das Olimpíadas UFU 2026 | AAA Monetária UFU</title>
+<meta name="description" content="Pela primeira vez desde a fundação, em 2010, a Monetária é Campeã Geral das Olimpíadas UFU. 16 anos de história até o primeiro lugar.">
+<!-- prévia do link no WhatsApp/Instagram -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monetária: Campeã Geral das Olimpíadas UFU 2026 🏆">
+<meta property="og:description" content="Pela primeira vez desde a nossa fundação, em 2010, o primeiro lugar é da Monetária.">
+<meta property="og:image" content="https://xn--aaamonetria-r7a.com.br/imagens/campea-geral-2026.jpg">
+<meta property="og:url" content="https://xn--aaamonetria-r7a.com.br/olimpiadas.html">
 <link rel="icon" type="image/png" href="imagens/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261005b">
+<link rel="stylesheet" href="css/style.css?v=20261206">
 </head>
 <body>
+
+<!-- fogos de artifício e confete (só desenho, não bloqueia cliques) -->
+<canvas class="fogos" id="fogos" aria-hidden="true"></canvas>
 
 <div class="paint-drip drip-1"></div>
 <div class="paint-drip drip-2"></div>
@@ -29,7 +38,7 @@
         <a href="index.html#socios">Sócios</a>
         <a href="index.html#eventos">Eventos</a>
         <a href="index.html#gestao">Gestão</a>
-        <a href="olimpiadas.html" class="nav-ps">Olimpíadas</a>
+        <a href="olimpiadas.html" class="nav-ps">🏆 Olimpíadas</a>
         <a href="contato.html">Contato</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">🌙</button>
@@ -40,73 +49,97 @@
   </div>
 </header>
 
-<!-- HERO OLIMPÍADAS -->
-<section class="ps-hero">
-  <div class="hero-bg"></div>
-  <div class="hero-marks" aria-hidden="true">
-    <span class="mark mark-star mark-3">★</span>
-    <span class="mark mark-m mark-2">M</span>
-    <span class="mark mark-cifrao mark-1">$</span>
-    <span class="mark mark-star mark-5">★</span>
-  </div>
-  <div class="ps-hero-content">
-    <span class="section-tag">Vem torcer!</span>
-    <h1 class="sr-only">Olimpíadas UFU 2026</h1>
-    <img src="imagens/olimpiadas-ufu.jpg" alt="Olimpíadas UFU 2026" class="ol-banner" width="1600" height="710">
-    <p class="ps-sub">Chegou a hora de defender as cores da Monetária. Bora lotar a arquibancada, vestir o tamanduá e empurrar os nossos atletas rumo ao topo.</p>
-
-    <!-- Contagem regressiva até a abertura -->
-    <div class="ps-countdown" data-countdown="2026-10-30T00:00:00-03:00" data-aviso="olPrazo" data-fim="As Olimpíadas começaram! Bora torcer pela Monetária." hidden>
-      <div class="cd-item"><strong data-d>00</strong><span>dias</span></div>
-      <div class="cd-item"><strong data-h>00</strong><span>horas</span></div>
-      <div class="cd-item"><strong data-m>00</strong><span>min</span></div>
-      <div class="cd-item"><strong data-s>00</strong><span>seg</span></div>
+<!-- HERO: CAMPEÃ GERAL -->
+<section class="camp-hero" id="topo">
+  <div class="camp-raios" aria-hidden="true"></div>
+  <div class="camp-hero-grid">
+    <div class="camp-hero-texto">
+      <span class="camp-pill">🏆 Olimpíadas UFU 2026</span>
+      <h1 class="camp-titulo"><span>Campeã</span><span>Geral</span></h1>
+      <p class="camp-sub">Pela primeira vez desde a nossa fundação, em 2010, a <strong>Monetária é Campeã Geral das Olimpíadas UFU</strong>. São 16 anos de história até o tão sonhado primeiro lugar.</p>
+      <div class="camp-botoes">
+        <button type="button" class="btn btn-ouro" id="maisFogos">🎆 Soltar mais fogos</button>
+        <a href="#historia" class="btn btn-outline">Nossa história</a>
+      </div>
+      <p class="camp-dica">Dica: clica em qualquer lugar aqui em cima pra soltar um fogo.</p>
     </div>
-    <p class="ps-prazo" id="olPrazo">para a abertura &middot; 30 de outubro</p>
 
-    <a href="#titulos" class="btn btn-primary ps-cta">Ver nossos títulos</a>
+    <div class="camp-poster-wrap">
+      <img src="imagens/campea-geral-2026.jpg" alt="Atletas da Monetária e o tamanduá com o título de Campeã Geral das Olimpíadas 2026" class="camp-poster" width="900" height="1129">
+      <span class="camp-selo" aria-hidden="true">1º<small>TÍTULO</small></span>
+    </div>
   </div>
 </section>
 
-<!-- DATAS -->
+<!-- FAIXA DOURADA -->
+<div class="camp-faixa" aria-hidden="true">
+  <div class="camp-faixa-trilho">
+    <span>CAMPEÃ GERAL ★</span><span>OLIMPÍADAS UFU 2026 ★</span><span>MONETÁRIA ★</span><span>16 ANOS ATÉ O PRIMEIRO LUGAR ★</span><span>ELA É DA MONETÁRIA ★</span>
+    <span>CAMPEÃ GERAL ★</span><span>OLIMPÍADAS UFU 2026 ★</span><span>MONETÁRIA ★</span><span>16 ANOS ATÉ O PRIMEIRO LUGAR ★</span><span>ELA É DA MONETÁRIA ★</span>
+  </div>
+</div>
+
+<!-- NÚMEROS -->
 <section class="section">
-  <div class="ps-datas">
-    <div class="ps-data-card">
-      <span class="ps-data-icone"><img src="imagens/tamandua2.png" alt="Tamanduá da Monetária" class="icone-tamandua-deitado" width="96" height="41"></span>
-      <span class="ps-data-label">Abertura</span>
-      <strong class="ps-data-valor">30 de outubro</strong>
-      <span class="ps-data-extra">o começo das Olimpíadas UFU 2026</span>
+  <div class="camp-numeros">
+    <div class="camp-numero">
+      <strong>1º</strong>
+      <span>título de Campeã Geral da nossa história</span>
     </div>
-    <a class="ps-data-card ps-data-destaque ol-data-link" href="https://www.instagram.com/atleticamonetaria/" target="_blank" rel="noopener">
-      <span class="ps-data-icone">📸</span>
-      <span class="ps-data-label">Jogos e resultados</span>
-      <strong class="ps-data-valor">@atleticamonetaria</strong>
-      <span class="ps-data-extra">acompanha tudo pelo Instagram</span>
-    </a>
+    <div class="camp-numero">
+      <strong data-conta="16">16</strong>
+      <span>anos de luta até esse título</span>
+    </div>
+    <div class="camp-numero">
+      <strong data-conta="2010">2010</strong>
+      <span>o ano em que tudo começou</span>
+    </div>
   </div>
 </section>
 
-<!-- TÍTULOS -->
-<section class="section section-dark" id="titulos">
+<!-- HISTÓRIA -->
+<section class="section section-dark" id="historia">
   <div class="section-header">
-    <span class="section-tag">Defendendo títulos</span>
-    <h2>A Monetária chega forte</h2>
-    <p>Os resultados das últimas Olimpíadas UFU que a gente vai defender em quadra, no tatame, na piscina e na pista.</p>
+    <span class="section-tag">Nossa história</span>
+    <h2>16 anos até o topo</h2>
+    <p>Uma geração inteira sonhou com esse momento. Em 2026, ele finalmente chegou.</p>
   </div>
-  <div class="ol-titulos" id="olTitulos"></div>
+
+  <ol class="camp-linha">
+    <li>
+      <span class="camp-ano">2010</span>
+      <h4>Nasce a Monetária</h4>
+      <p>A atlética de Gestão da Informação, Relações Internacionais, Administração, Economia e Ciências Contábeis começa a escrever a sua história na UFU.</p>
+    </li>
+    <li>
+      <span class="camp-ano">16 anos</span>
+      <h4>Batendo na trave</h4>
+      <p>Foram várias vezes batendo na trave, muitos choros e uma geração inteira que nunca parou de acreditar.</p>
+    </li>
+    <li class="camp-linha-ouro">
+      <span class="camp-ano">2026</span>
+      <h4>Campeã Geral 🏆</h4>
+      <p>Pela primeira vez, o primeiro lugar das Olimpíadas UFU é da Monetária.</p>
+    </li>
+  </ol>
+
+  <blockquote class="camp-citacao">
+    Essa conquista vai muito além de um troféu. Ela representa cada atleta que vestiu nosso manto, cada pessoa que já foi gestão e cada torcedor que nunca deixou de acreditar.
+    <cite>Atlética Monetária</cite>
+  </blockquote>
 </section>
 
-<!-- TORCIDA -->
+<!-- OBRIGADO -->
 <section class="section">
   <div class="ol-torcida">
     <img src="imagens/tamandua.png" alt="Tamanduá da Monetária" class="ol-torcida-tamandua" width="230" height="321">
     <div class="ol-torcida-texto">
-      <span class="section-tag">Arquibancada azul e vermelha</span>
-      <h2>Vista o tamanduá e vem torcer</h2>
-      <p>Torcida faz diferença. Chama a galera, garante seu lugar no Sócio Tamanduá e venha empurrar a Monetária em cada jogo.</p>
+      <span class="section-tag">Obrigado, família</span>
+      <h2>Essa taça é de todo mundo</h2>
+      <p>De quem treinou, de quem jogou, de quem gritou na arquibancada e de quem fez a gestão acontecer. As Olimpíadas 2026 são a nossa história. Elas são da Monetária! ❤️💙</p>
       <div class="ol-torcida-botoes">
         <a href="index.html#socios" class="btn btn-primary">Seja Sócio Tamanduá</a>
-        <a href="index.html#modalidades" class="btn btn-outline">Ver modalidades</a>
+        <a href="https://www.instagram.com/p/DgWBR9EgRss/" target="_blank" rel="noopener" class="btn btn-outline">Ver o post no Instagram</a>
       </div>
     </div>
   </div>
@@ -136,7 +169,7 @@
   <p class="footer-credit">Criado por Lucas dos Santos Souza</p>
 </footer>
 
-<script src="js/script.js?v=20261005b"></script>
+<script src="js/script.js?v=20261206"></script>
 
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5ba59026dac9465b9e5ebf1932fff203"}'></script>
